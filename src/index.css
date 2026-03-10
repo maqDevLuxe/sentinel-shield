@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================
+   CYBERFORT — Enterprise Cybersecurity Consulting Design System
+   All colors in HSL. Matrix green + alert red on deep black.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* ── Core palette: deep black + dark grey ── */
+    --background: 220 15% 4%;
+    --foreground: 150 5% 85%;
+
+    --card: 220 12% 7%;
+    --card-foreground: 150 5% 85%;
+
+    --popover: 220 12% 7%;
+    --popover-foreground: 150 5% 85%;
+
+    /* ── Matrix green primary ── */
+    --primary: 142 72% 45%;
+    --primary-foreground: 220 15% 4%;
+
+    /* ── Dark grey secondary ── */
+    --secondary: 220 10% 12%;
+    --secondary-foreground: 150 5% 85%;
+
+    --muted: 220 10% 14%;
+    --muted-foreground: 220 5% 50%;
+
+    --accent: 220 10% 15%;
+    --accent-foreground: 142 72% 45%;
+
+    /* ── Alert red for destructive / warnings ── */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 15%;
+    --input: 220 10% 12%;
+    --ring: 142 72% 45%;
+    --radius: 0.25rem;
+
+    /* ── Custom tokens ── */
+    --matrix-green: 142 72% 45%;
+    --matrix-green-dim: 142 50% 25%;
+    --alert-red: 0 85% 55%;
+    --dark-surface: 220 12% 7%;
+    --grid-line: 220 10% 12%;
+
+    /* ── Gradients ── */
+    --gradient-cyber: linear-gradient(135deg, hsl(142 72% 45% / 0.15), hsl(220 15% 4%));
+    --gradient-threat: linear-gradient(135deg, hsl(0 85% 55% / 0.15), hsl(220 15% 4%));
+    --gradient-shield: linear-gradient(180deg, hsl(142 72% 45% / 0.2), transparent);
+
+    /* ── Shadows ── */
+    --shadow-cyber: 0 0 30px hsl(142 72% 45% / 0.15);
+    --shadow-alert: 0 0 30px hsl(0 85% 55% / 0.15);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.4);
+
+    /* ── Fonts ── */
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-body: 'Space Grotesk', sans-serif;
+
+    --sidebar-background: 220 12% 5%;
+    --sidebar-foreground: 150 5% 85%;
+    --sidebar-primary: 142 72% 45%;
+    --sidebar-primary-foreground: 220 15% 4%;
+    --sidebar-accent: 220 10% 12%;
+    --sidebar-accent-foreground: 150 5% 85%;
+    --sidebar-border: 220 10% 15%;
+    --sidebar-ring: 142 72% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* =============================================================
+   Grid background pattern
+   ============================================================= */
+@layer utilities {
+  .cyber-grid {
+    background-image:
+      linear-gradient(hsl(var(--grid-line) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line) / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .cyber-grid-dense {
+    background-image:
+      linear-gradient(hsl(var(--grid-line) / 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line) / 0.2) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* ── Glitch text effect ── */
+  .glitch-text {
+    position: relative;
+    animation: glitch-skew 4s infinite linear alternate-reverse;
+  }
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .glitch-text::before {
+    color: hsl(var(--matrix-green));
+    animation: glitch-anim-1 3s infinite linear alternate-reverse;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+  .glitch-text::after {
+    color: hsl(var(--alert-red));
+    animation: glitch-anim-2 2s infinite linear alternate-reverse;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+
+  @keyframes glitch-anim-1 {
+    0%, 90% { transform: translate(0); }
+    91% { transform: translate(-2px, 1px); }
+    93% { transform: translate(2px, -1px); }
+    95% { transform: translate(-1px, 2px); }
+    97% { transform: translate(1px, -2px); }
+    100% { transform: translate(0); }
+  }
+  @keyframes glitch-anim-2 {
+    0%, 88% { transform: translate(0); }
+    89% { transform: translate(2px, 1px); }
+    92% { transform: translate(-2px, -1px); }
+    94% { transform: translate(1px, 2px); }
+    96% { transform: translate(-1px, -2px); }
+    100% { transform: translate(0); }
+  }
+  @keyframes glitch-skew {
+    0%, 95% { transform: skew(0deg); }
+    96% { transform: skew(0.5deg); }
+    98% { transform: skew(-0.5deg); }
+    100% { transform: skew(0deg); }
+  }
+
+  /* ── Scan line overlay ── */
+  .scanline::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(var(--matrix-green) / 0.03) 2px,
+      hsl(var(--matrix-green) / 0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* ── Glow effects ── */
+  .glow-green {
+    box-shadow: var(--shadow-cyber);
+  }
+  .glow-red {
+    box-shadow: var(--shadow-alert);
+  }
+  .text-glow-green {
+    text-shadow: 0 0 20px hsl(var(--matrix-green) / 0.5);
+  }
+  .border-glow-green {
+    border-color: hsl(var(--matrix-green) / 0.3);
+    box-shadow: inset 0 0 20px hsl(var(--matrix-green) / 0.05), 0 0 20px hsl(var(--matrix-green) / 0.1);
+  }
+
+  /* ── Radar sweep ── */
+  .radar-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+  .radar-sweep::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      hsl(var(--matrix-green) / 0.15) 30deg,
+      transparent 60deg
+    );
+    transform-origin: top left;
+    animation: radar-rotate 4s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes radar-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ── Pulse ring ── */
+  .pulse-ring {
+    animation: pulse-ring-anim 2s ease-out infinite;
+  }
+  @keyframes pulse-ring-anim {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  /* ── Terminal cursor ── */
+  .terminal-cursor::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+    color: hsl(var(--matrix-green));
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* ── Counter number styling ── */
+  .counter-number {
+    font-family: var(--font-mono);
+    color: hsl(var(--matrix-green));
+    text-shadow: 0 0 30px hsl(var(--matrix-green) / 0.5);
+  }
+}
